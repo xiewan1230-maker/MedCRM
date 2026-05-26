@@ -1,3 +1,4 @@
+import { AuditModule } from '@core/audit/audit.module';
 import { CoreCommunicationsModule } from '@core/communications/core-communications.module';
 import { QueueModule } from '@core/queue/queue.module';
 import { Module } from '@nestjs/common';
@@ -12,9 +13,17 @@ import { PortalConnectService } from './auth/portal-connect.service';
 import { PortalOtpService } from './auth/portal-otp.service';
 import { PortalBookingController } from './booking/portal-booking.controller';
 import { PortalBookingService } from './booking/portal-booking.service';
+import { PortalDocumentsController } from './documents/portal-documents.controller';
+import { PortalDocumentsService } from './documents/portal-documents.service';
 import { PaymentRegistryService } from './payments/payment-registry.service';
+import { PortalPaymentsController } from './payments/portal-payments.controller';
+import { PortalPaymentsService } from './payments/portal-payments.service';
 import { AlifAdapter } from './payments/providers/alif.adapter';
 import { YooKassaAdapter } from './payments/providers/yookassa.adapter';
+import { PortalProfileController } from './profile/portal-profile.controller';
+import { PortalProfileService } from './profile/portal-profile.service';
+import { PortalPublicController } from './public/portal-public.controller';
+import { PortalPublicService } from './public/portal-public.service';
 import { PortalVisitsController } from './visits/portal-visits.controller';
 import { PortalVisitsService } from './visits/portal-visits.service';
 
@@ -22,6 +31,7 @@ import { PortalVisitsService } from './visits/portal-visits.service';
   imports: [
     ConfigModule,
     CoreCommunicationsModule,
+    AuditModule,
     QueueModule,
     SmartSchedulingModule,
     PassportModule.register({ defaultStrategy: 'patient-jwt' }),
@@ -38,14 +48,26 @@ import { PortalVisitsService } from './visits/portal-visits.service';
       }),
     }),
   ],
-  controllers: [PortalAuthController, PortalBookingController, PortalVisitsController],
+  controllers: [
+    PortalAuthController,
+    PortalBookingController,
+    PortalDocumentsController,
+    PortalPaymentsController,
+    PortalProfileController,
+    PortalVisitsController,
+    PortalPublicController,
+  ],
   providers: [
     PortalAuthService,
     PortalOtpService,
     PortalConnectService,
     PatientJwtStrategy,
     PortalBookingService,
+    PortalDocumentsService,
+    PortalPaymentsService,
+    PortalProfileService,
     PortalVisitsService,
+    PortalPublicService,
     PaymentRegistryService,
     YooKassaAdapter,
     AlifAdapter,
